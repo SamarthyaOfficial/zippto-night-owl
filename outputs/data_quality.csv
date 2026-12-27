@@ -1,0 +1,7 @@
+issue,rows,fix
+Duplicate rows (same order_id),3702,Kept one row per order_id
+Rows stamped in UTC,102224,Added 5h30m to get IST
+Rows with a non-standard city spelling,102359,Mapped 13 spellings to 4 cities
+Test orders (after dedupe),900,Removed
+"Cancelled orders (after dedupe, non-test)",8661,Removed
+"Refund rows (after dedupe, non-test)",10005,Joined to the original order; stamped 6h later
