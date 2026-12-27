@@ -2,3 +2,4 @@ duckdb
 scipy
 numpy
 -r requirements.txt
+reportlab
