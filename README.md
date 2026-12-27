@@ -6,7 +6,7 @@ India AI Open, Round 2, Data Analyst (Gen AI).
 
 - **Report and CFO memo:** [outputs/REPORT.pdf](outputs/REPORT.pdf)
 - **12 answers with their queries:** [outputs/ANSWERS.md](outputs/ANSWERS.md)
-- **Dashboard:** [app.py](app.py)
+- **Dashboard:** https://zippto-nights-samarthya.streamlit.app/
 
 ## Run it
 1. Download the [dataset](https://d2ufls9ug2ki79.cloudfront.net/uploaded/1797833337810-zippto_night_owl_v1.1.zip) and unzip it into `data_raw/`.
