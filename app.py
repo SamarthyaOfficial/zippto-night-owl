@@ -64,13 +64,13 @@ rows = []
 for (c, p), g in d.groupby(["city", "period"]):
     rows.append((c, p, (g.margin_before_store.sum() - store_cost(g)) / len(g)))
 a.plotly_chart(px.bar(pd.DataFrame(rows, columns=["City", "Period", "₹ per order"]), x="City", y="₹ per order", color="Period",
-                      barmode="group", title="Margin per order, after night store cost"), use_container_width=True)
+                      barmode="group", title="Margin per order, after night store cost"), width="stretch")
 w = d.groupby(["week_no", "period"]).size().rename("Orders").reset_index()
-b.plotly_chart(px.line(w, x="week_no", y="Orders", color="period", markers=True, title="Orders by week"), use_container_width=True)
+b.plotly_chart(px.line(w, x="week_no", y="Orders", color="period", markers=True, title="Orders by week"), width="stretch")
 
 a, b = st.columns(2)
 h = d.groupby("hr").margin_before_store.mean().rename("₹ per order").reset_index()
-a.plotly_chart(px.bar(h, x="hr", y="₹ per order", title="Margin per order by hour, before night store cost"), use_container_width=True)
+a.plotly_chart(px.bar(h, x="hr", y="₹ per order", title="Margin per order by hour, before night store cost"), width="stretch")
 if not night.empty:
     g = night.groupby(["week_no", "experiment_group"]).size().rename("n").reset_index()
     users = {"free_delivery": 21098, "control": 20902}
@@ -79,11 +79,11 @@ if not night.empty:
         y = "Night orders per assigned user"
     else:
         g, y = g.rename(columns={"n": "Night orders"}), "Night orders"
-    b.plotly_chart(px.line(g, x="week_no", y=y, color="experiment_group", markers=True, title="Experiment by week"), use_container_width=True)
+    b.plotly_chart(px.line(g, x="week_no", y=y, color="experiment_group", markers=True, title="Experiment by week"), width="stretch")
 
 st.subheader("Drill-down by store")
 t = d.groupby(["city", "store_id", "period"]).agg(orders=("order_id", "size"), gmv=("gmv", "sum"), aov=("gmv", "mean"),
     margin_before_store_cost=("margin_before_store", "mean"), on_time_pct=("on_time", lambda s: 100 * s.mean())).round(2).reset_index()
-st.dataframe(t, use_container_width=True, hide_index=True)
+st.dataframe(t, width="stretch", hide_index=True)
 st.caption("Delivered, de-duplicated, non-test orders in IST. Net revenue = 22% of (GMV - discount) + delivery fee. "
            "Night stores cost ₹2,300 per store per night, including nights with no orders.")
